@@ -2,8 +2,9 @@
 
 Issue: mesilov-llm-wiki/mesilov-llm-wiki-hermes-agent-plugin#1
 
-Документ фиксирует выводы по пунктам 1–3 issue. На них опирается
-`openspec/changes/add-wiki-memory-provider/design.md`.
+Документ фиксирует выводы по пунктам 1–3 issue. На них опираются
+`design.md` двух change: `add-wiki-reading-provider`
+и `add-wiki-write-workflow`.
 
 **Что проверено.** Исходники `NousResearch/hermes-agent` на коммите
 `7911d196` (2026-12-20, версия `1.0.6` в `pyproject.toml`). Пути ниже даны
