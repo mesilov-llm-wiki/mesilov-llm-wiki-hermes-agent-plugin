@@ -9,7 +9,10 @@
 
 ## Требования
 
-- Hermes Agent 1.0.8. Что именно проверено — в [docs/compatibility.md](docs/compatibility.md).
+- Hermes Agent 1.0.0 или новее. Что именно проверено — в [docs/compatibility.md](docs/compatibility.md).
+- Если Hermes работает в контейнере, вики должна лежать в каталоге, который виден изнутри контейнера,
+  а `wiki_root` — быть путём, как его видит Hermes.
+- Для оценки доверия `okf-scan` в окружении Hermes нужен PyYAML: `bin/wiki/requirements.txt` в вики.
 - Вики — git-репозиторий на той же машине, что и Hermes, с каталогом `knowledge/`.
   Клонируете и обновляете его вы сами.
 - В вики установлен набор `llm-wiki-skill` 0.4.0 или новее: из него плагин
