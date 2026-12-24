@@ -140,7 +140,7 @@ def run(args) -> int:
         if errors.strip():
             (out / "answers" / f"{key}.stderr.txt").write_text(errors, encoding="utf-8")
         # Hermes prints the session id; the usage log is the fallback when questions run one at a time.
-        new = SESSION.findall(answer)[-1:]
+        new = SESSION.findall(answer + "\n" + errors)[-1:]  # quiet mode prints it to stderr
         if not new and not parallel:
             new = [s for s in sessions(args) if s not in before]
         with lock:

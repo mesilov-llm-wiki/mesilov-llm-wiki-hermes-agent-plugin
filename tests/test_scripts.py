@@ -32,7 +32,7 @@ home = pathlib.Path(os.environ["HERMES_HOME"])
 query = sys.stdin.read()
 root = json.loads((home / "mesilov-llm-wiki.json").read_text())["wiki_root"]
 with open(ORDER, "a") as f: f.write(f"hermes {pathlib.Path(root).name} {' '.join(sys.argv[1:])}\\n")
-n = sum(1 for _ in open(ORDER))
+n = os.getpid()  # unique per call, also when calls run in parallel
 log = home / "mesilov-llm-wiki" / "usage.jsonl"
 log.parent.mkdir(exist_ok=True)
 if "молчи" not in query:
@@ -108,7 +108,7 @@ def test_questions_come_from_the_suite_files(tmp_path):
 
 def test_parallel_questions_take_the_session_from_the_answer(stage):
     fake = Path(stage["argv"][-1].split()[-1])
-    fake.write_text(fake.read_text().replace('print("Ответ: " + query)', 'print("Ответ: " + query); print(f"session_id: live-{n}")'))
+    fake.write_text(fake.read_text().replace('print("Ответ: " + query)', 'print("Ответ: " + query); print(f"session_id: live-{n}", file=sys.stderr)'))
     args = runner.parser().parse_args([*stage["argv"], "--jobs", "2"])
     assert runner.run(args) == 0
     mapping = json.loads((stage["out"] / "map.json").read_text())
