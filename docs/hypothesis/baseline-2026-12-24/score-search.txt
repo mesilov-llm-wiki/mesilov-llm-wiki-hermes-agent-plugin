@@ -1,0 +1,6 @@
+Passed (top 5): 59/60 (98.3%)
+direct: 14/15 (93.3%)
+paraphrase: 15/15 (100.0%)
+synonym: 15/15 (100.0%)
+term: 15/15 (100.0%)
+Missed: q06

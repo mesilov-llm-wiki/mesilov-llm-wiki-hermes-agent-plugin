@@ -1,0 +1,380 @@
+{
+  "q01": [
+    "knowledge/index.md",
+    "knowledge/SCHEMA.md",
+    "knowledge/strategy/channel-selection.md"
+  ],
+  "q03": [
+    "knowledge/index.md",
+    "knowledge/SCHEMA.md",
+    "knowledge/content/frequency.md"
+  ],
+  "q02": [
+    "knowledge/index.md",
+    "knowledge/content/content-plan-and-production.md",
+    "knowledge/SCHEMA.md"
+  ],
+  "q04": [
+    "knowledge/index.md",
+    "knowledge/SCHEMA.md",
+    "knowledge/strategy/positioning.md"
+  ],
+  "q06": [
+    "knowledge/index.md",
+    "knowledge/SCHEMA.md",
+    "knowledge/analytics/metrics.md",
+    "knowledge/analytics/roi.md",
+    "knowledge/analytics/goals-and-measurement-plan.md",
+    "knowledge/analytics/results-review.md"
+  ],
+  "q05": [
+    "knowledge/index.md",
+    "knowledge/SCHEMA.md",
+    "knowledge/operations/advertising-requirements.md",
+    "knowledge/GLOSSARY.md"
+  ],
+  "q07": [
+    "knowledge/index.md",
+    "knowledge/SCHEMA.md",
+    "knowledge/platforms/recommendation-algorithms.md",
+    "knowledge/GLOSSARY.md"
+  ],
+  "q08": [
+    "knowledge/content/podcast-production.md",
+    "knowledge/SCHEMA.md"
+  ],
+  "q09": [
+    "knowledge/index.md",
+    "knowledge/SCHEMA.md",
+    "knowledge/platforms/dzen.md",
+    "knowledge/GLOSSARY.md"
+  ],
+  "q11": [
+    "knowledge/index.md",
+    "knowledge/SCHEMA.md",
+    "knowledge/strategy/reading-routes.md",
+    "knowledge/strategy/workshop-pilot.md",
+    "knowledge/strategy/smm-role.md"
+  ],
+  "q12": [
+    "knowledge/index.md",
+    "knowledge/growth/paid-acquisition-planning.md",
+    "knowledge/GLOSSARY.md",
+    "knowledge/strategy/smm-economics.md",
+    "knowledge/operations/resources-and-budget.md",
+    "knowledge/analytics/roi.md",
+    "knowledge/growth/targeted-ads.md"
+  ],
+  "q14": [
+    "knowledge/operations/moderation.md",
+    "knowledge/GLOSSARY.md",
+    "knowledge/platforms/vk.md",
+    "knowledge/operations/reputation-and-crises.md"
+  ],
+  "q10": [
+    "knowledge/index.md",
+    "knowledge/SCHEMA.md",
+    "knowledge/platforms/vk-video.md",
+    "knowledge/platforms/vk-clips.md",
+    "knowledge/GLOSSARY.md",
+    "knowledge/platforms/vk.md"
+  ],
+  "q13": [
+    "knowledge/index.md",
+    "knowledge/GLOSSARY.md",
+    "knowledge/growth/placement-evaluation.md",
+    "knowledge/analytics/roi.md",
+    "knowledge/strategy/smm-economics.md",
+    "knowledge/analytics/attribution-and-end-to-end.md",
+    "knowledge/analytics/audience-quality.md",
+    "knowledge/growth/paid-acquisition-planning.md",
+    "knowledge/growth/placement-selection.md"
+  ],
+  "q15": [
+    "knowledge/GLOSSARY.md",
+    "knowledge/growth/platform-migration.md",
+    "knowledge/growth/audience-transfer.md",
+    "knowledge/index.md"
+  ],
+  "q16": [
+    "knowledge/index.md",
+    "knowledge/GLOSSARY.md",
+    "knowledge/platforms/telegram.md",
+    "knowledge/growth/onboarding.md",
+    "knowledge/mechanics/pinned-materials.md"
+  ],
+  "q17": [
+    "knowledge/index.md",
+    "knowledge/content/experts-and-interviews.md",
+    "knowledge/GLOSSARY.md",
+    "knowledge/content/podcast-guest-appearances.md",
+    "knowledge/content/podcast-concept-and-hosts.md",
+    "knowledge/mechanics/talks-and-webinars.md",
+    "knowledge/content/personal-brand-and-expert-promotion.md"
+  ],
+  "q18": [
+    "knowledge/index.md",
+    "knowledge/operations/content-rights.md",
+    "knowledge/platforms/industry-media-practice.md",
+    "knowledge/platforms/dzen.md",
+    "knowledge/GLOSSARY.md"
+  ],
+  "q19": [
+    "knowledge/index.md",
+    "knowledge/platforms/twitter.md",
+    "knowledge/mechanics/link-placement.md",
+    "knowledge/platforms/vk-clips.md",
+    "knowledge/platforms/vk.md",
+    "knowledge/platforms/ok.md"
+  ],
+  "q20": [
+    "knowledge/mechanics/lead-magnets.md",
+    "knowledge/operations/feedback-and-leads.md",
+    "knowledge/operations/personal-data.md",
+    "knowledge/index.md",
+    "knowledge/platforms/vk.md"
+  ],
+  "q21": [
+    "knowledge/index.md",
+    "knowledge/mechanics/lead-magnets.md",
+    "knowledge/mechanics/landing-and-target-action.md",
+    "knowledge/operations/personal-data.md",
+    "knowledge/growth/onboarding.md"
+  ],
+  "q22": [
+    "knowledge/GLOSSARY.md",
+    "knowledge/platforms/recommendation-algorithms.md",
+    "knowledge/index.md"
+  ],
+  "q23": [
+    "knowledge/operations/account-security.md",
+    "knowledge/index.md"
+  ],
+  "q24": [
+    "knowledge/operations/reputation-and-crises.md",
+    "knowledge/operations/feedback-and-leads.md",
+    "knowledge/operations/moderation.md"
+  ],
+  "q25": [
+    "knowledge/mechanics/challenges-and-contests.md",
+    "knowledge/GLOSSARY.md",
+    "knowledge/index.md"
+  ],
+  "q28": [
+    "knowledge/mechanics/link-placement.md",
+    "knowledge/analytics/tracking.md"
+  ],
+  "q27": [
+    "knowledge/index.md",
+    "knowledge/GLOSSARY.md",
+    "knowledge/growth/ad-brief-and-launch.md",
+    "knowledge/growth/placement-selection.md",
+    "knowledge/operations/advertising-requirements.md",
+    "knowledge/growth/placement-evaluation.md",
+    "knowledge/growth/ambassadors.md"
+  ],
+  "q26": [
+    "knowledge/index.md",
+    "knowledge/analytics/goals-and-measurement-plan.md",
+    "knowledge/analytics/metrics.md",
+    "knowledge/strategy/smm-role.md",
+    "knowledge/analytics/results-review.md",
+    "knowledge/operations/period-review-and-handover.md",
+    "knowledge/analytics/roi.md",
+    "knowledge/operations/moderation.md",
+    "knowledge/operations/customer-service.md",
+    "knowledge/analytics/audience-quality.md"
+  ],
+  "q29": [
+    "knowledge/platforms/recommendation-algorithms.md",
+    "knowledge/strategy/feed-selection-modes.md",
+    "knowledge/analytics/metrics.md",
+    "knowledge/platforms/dzen.md",
+    "knowledge/platforms/youtube.md",
+    "knowledge/mechanics/link-placement.md"
+  ],
+  "q30": [
+    "knowledge/strategy/brand-communications.md",
+    "knowledge/mechanics/foreign-conversations.md",
+    "knowledge/content/editorial-policy.md"
+  ],
+  "q31": [
+    "knowledge/index.md",
+    "knowledge/strategy/audience-research.md",
+    "knowledge/strategy/content-consumption.md"
+  ],
+  "q32": [
+    "knowledge/index.md",
+    "knowledge/analytics/ai-research.md",
+    "knowledge/strategy/competitors.md"
+  ],
+  "q33": [
+    "knowledge/content/index.md",
+    "knowledge/content/experts-and-interviews.md",
+    "knowledge/content/editing-and-fact-checking.md"
+  ],
+  "q34": [
+    "knowledge/index.md",
+    "knowledge/content/podcast-concept-and-hosts.md",
+    "knowledge/GLOSSARY.md"
+  ],
+  "q35": [
+    "knowledge/analytics/experiments.md",
+    "knowledge/GLOSSARY.md"
+  ],
+  "q37": [
+    "knowledge/operations/account-security.md",
+    "knowledge/operations/index.md",
+    "knowledge/operations/period-review-and-handover.md"
+  ],
+  "q36": [
+    "knowledge/index.md",
+    "knowledge/GLOSSARY.md",
+    "knowledge/strategy/company-channels.md",
+    "knowledge/strategy/feed-selection-modes.md",
+    "knowledge/growth/retention.md",
+    "knowledge/platforms/telegram.md"
+  ],
+  "q38": [
+    "knowledge/index.md",
+    "knowledge/content/repurposing-and-crossposting.md",
+    "knowledge/mechanics/sequential-formats.md",
+    "knowledge/content/formats.md",
+    "knowledge/mechanics/talks-and-webinars.md"
+  ],
+  "q40": [
+    "knowledge/growth/retention.md",
+    "knowledge/analytics/audience-quality.md",
+    "knowledge/analytics/results-review.md",
+    "knowledge/analytics/metrics.md",
+    "knowledge/GLOSSARY.md",
+    "knowledge/platforms/telegram.md"
+  ],
+  "q39": [
+    "knowledge/index.md",
+    "knowledge/operations/customer-service.md",
+    "knowledge/operations/feedback-and-leads.md",
+    "knowledge/operations/tools-and-automation.md",
+    "knowledge/operations/moderation.md",
+    "knowledge/growth/sales-in-messages.md",
+    "knowledge/GLOSSARY.md"
+  ],
+  "q41": [
+    "knowledge/GLOSSARY.md",
+    "knowledge/growth/retention.md",
+    "knowledge/index.md",
+    "knowledge/operations/community-development.md"
+  ],
+  "q42": [
+    "knowledge/index.md",
+    "knowledge/GLOSSARY.md",
+    "knowledge/growth/ad-brief-and-launch.md",
+    "knowledge/growth/placement-selection.md",
+    "knowledge/growth/placement-evaluation.md",
+    "knowledge/growth/paid-acquisition-planning.md",
+    "knowledge/operations/advertising-requirements.md"
+  ],
+  "q44": [
+    "knowledge/index.md",
+    "knowledge/GLOSSARY.md",
+    "knowledge/growth/ambassadors.md",
+    "knowledge/growth/placement-selection.md"
+  ],
+  "q43": [
+    "knowledge/index.md",
+    "knowledge/operations/feedback-and-leads.md",
+    "knowledge/growth/sales-in-messages.md",
+    "knowledge/mechanics/engagement-mechanics.md",
+    "knowledge/operations/moderation.md",
+    "knowledge/GLOSSARY.md"
+  ],
+  "q45": [
+    "knowledge/index.md",
+    "knowledge/operations/moderation.md",
+    "knowledge/operations/feedback-and-leads.md",
+    "knowledge/GLOSSARY.md",
+    "knowledge/operations/reputation-and-crises.md"
+  ],
+  "q48": [
+    "knowledge/mechanics/index.md",
+    "knowledge/mechanics/engagement-mechanics.md",
+    "knowledge/GLOSSARY.md"
+  ],
+  "q47": [
+    "knowledge/index.md",
+    "knowledge/mechanics/in-post-engagement.md",
+    "knowledge/mechanics/engagement-mechanics.md",
+    "knowledge/GLOSSARY.md",
+    "knowledge/mechanics/challenges-and-contests.md"
+  ],
+  "q46": [
+    "knowledge/growth/placement-selection.md",
+    "knowledge/GLOSSARY.md",
+    "knowledge/index.md",
+    "knowledge/platforms/telegram.md",
+    "knowledge/analytics/audience-quality.md",
+    "knowledge/growth/placement-evaluation.md"
+  ],
+  "q49": [
+    "knowledge/index.md",
+    "knowledge/operations/feedback-and-leads.md",
+    "knowledge/growth/sales-in-messages.md"
+  ],
+  "q50": [
+    "knowledge/index.md",
+    "knowledge/GLOSSARY.md",
+    "knowledge/strategy/brand-communications.md"
+  ],
+  "q51": [
+    "knowledge/index.md",
+    "knowledge/analytics/roi.md",
+    "knowledge/strategy/smm-economics.md",
+    "knowledge/GLOSSARY.md"
+  ],
+  "q52": [
+    "knowledge/index.md",
+    "knowledge/GLOSSARY.md",
+    "knowledge/analytics/roi.md"
+  ],
+  "q55": [
+    "knowledge/operations/user-content.md",
+    "knowledge/GLOSSARY.md"
+  ],
+  "q53": [
+    "knowledge/index.md",
+    "knowledge/GLOSSARY.md",
+    "knowledge/content/podcast-distribution-and-analytics.md"
+  ],
+  "q54": [
+    "knowledge/platforms/youtube.md",
+    "knowledge/analytics/experiments.md"
+  ],
+  "q56": [
+    "knowledge/analytics/index.md",
+    "knowledge/GLOSSARY.md",
+    "knowledge/analytics/metrics.md",
+    "knowledge/platforms/vk.md"
+  ],
+  "q57": [
+    "knowledge/growth/paid-acquisition-planning.md",
+    "knowledge/platforms/telegram.md"
+  ],
+  "q58": [
+    "knowledge/mechanics/pinned-materials.md",
+    "knowledge/mechanics/link-placement.md",
+    "knowledge/platforms/youtube.md",
+    "knowledge/GLOSSARY.md",
+    "knowledge/growth/audience-transfer.md"
+  ],
+  "q60": [
+    "knowledge/platforms/vk.md",
+    "knowledge/mechanics/qr-and-offline-links.md",
+    "knowledge/index.md",
+    "knowledge/GLOSSARY.md"
+  ],
+  "q59": [
+    "knowledge/platforms/instagram.md",
+    "knowledge/index.md",
+    "knowledge/platforms/recommendation-algorithms.md"
+  ]
+}
