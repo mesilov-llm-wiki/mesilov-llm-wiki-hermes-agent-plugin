@@ -1,0 +1,14 @@
+[project]
+name = "mesilov-llm-wiki-hermes-agent-plugin"
+version = "0.1.0a1"
+description = "Read-only Hermes memory provider for a local llm-wiki checkout"
+requires-python = ">=3.11"
+dependencies = []
+
+[project.optional-dependencies]
+test = ["pytest>=8"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["tests"]
+addopts = "--import-mode=importlib"
