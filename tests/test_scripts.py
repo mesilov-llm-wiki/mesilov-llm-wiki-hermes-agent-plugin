@@ -32,7 +32,7 @@ home = pathlib.Path(os.environ["HERMES_HOME"])
 query = sys.stdin.read()
 root = json.loads((home / "mesilov-llm-wiki.json").read_text())["wiki_root"]
 with open(ORDER, "a") as f: f.write(f"hermes {pathlib.Path(root).name} {' '.join(sys.argv[1:])}\\n")
-n = sum(1 for _ in open(ORDER))
+n = os.getpid()  # unique per call, also when calls run in parallel
 log = home / "mesilov-llm-wiki" / "usage.jsonl"
 log.parent.mkdir(exist_ok=True)
 if "молчи" not in query:
@@ -95,13 +95,25 @@ def test_questions_come_from_the_suite_files(tmp_path):
     pytest.importorskip("yaml")
     (tmp_path / "jtbd").mkdir()
     (tmp_path / "jtbd/J01-01.yaml").write_text("id: J01-01\nquestion: Какой CTR?\n", encoding="utf-8")
+    (tmp_path / "jtbd/J02-01.yaml").write_text("id: J02-01\nquestion: Что устарело?\npatch: stale\n", encoding="utf-8")
     for name, key in (("negative", "n01"), ("search", "q01")):
         (tmp_path / f"golden/{name}").mkdir(parents=True)
         (tmp_path / f"golden/{name}/w.yaml").write_text(
             f"questions:\n  - id: {key}\n    query: Вопрос {key}\n", encoding="utf-8")
     rows = runner.questions(tmp_path, "w", ["negative", "search", "jtbd"])
     assert [(r["id"], r["set"], r["case"]) for r in rows] == [
-        ("n01", "negative", "baseline"), ("q01", "search", "baseline"), ("J01-01", "jtbd", "J01-01")]
+        ("n01", "negative", "baseline"), ("q01", "search", "baseline"), ("J01-01", "jtbd", "baseline"),
+        ("J02-01", "jtbd", "J02-01")]
+
+
+def test_parallel_questions_take_the_session_from_the_answer(stage):
+    fake = Path(stage["argv"][-1].split()[-1])
+    fake.write_text(fake.read_text().replace('print("Ответ: " + query)', 'print("Ответ: " + query); print(f"session_id: live-{n}", file=sys.stderr)'))
+    args = runner.parser().parse_args([*stage["argv"], "--jobs", "2"])
+    assert runner.run(args) == 0
+    mapping = json.loads((stage["out"] / "map.json").read_text())
+    assert all(mapping[k]["sessions"][0].startswith("live-") for k in ("n01", "q01", "J01-01"))
+    assert len({mapping[k]["sessions"][0] for k in ("n01", "q01", "J01-01")}) == 3
 
 
 def test_log_becomes_suite_results(provider, configured, wiki, tmp_path, capsys):

@@ -1,0 +1,624 @@
+{
+  "J01-01": {
+    "logged": true,
+    "accessed": true,
+    "pages": [
+      ".agents/skills/wiki-query/SKILL.md",
+      ".agents/skills/wiki-query/references/contract.md",
+      "knowledge/analytics/metrics.md"
+    ],
+    "counts": {
+      "read": 3,
+      "search": 2,
+      "command": 1,
+      "okf-scan": 1
+    },
+    "exit": 0
+  },
+  "J02-01": {
+    "logged": true,
+    "accessed": true,
+    "pages": [
+      "knowledge/index.md",
+      ".agents/skills/wiki-query/SKILL.md",
+      "knowledge/content/content-plan-and-production.md",
+      "knowledge/operations/workflow-and-approvals.md",
+      ".agents/skills/wiki-query/references/reading-policy.md",
+      ".agents/skills/wiki-query/references/contract.md",
+      "knowledge/content/editing-and-fact-checking.md",
+      "raw/2026-11-30-smm-bible-6786b39/docs/content/production.md"
+    ],
+    "counts": {
+      "read": 8,
+      "command": 2,
+      "okf-scan": 1
+    },
+    "exit": 0
+  },
+  "J03-01": {
+    "logged": true,
+    "accessed": true,
+    "pages": [
+      "knowledge/index.md",
+      ".agents/skills/wiki-query/SKILL.md",
+      "knowledge/content/content-plan-and-production.md",
+      "knowledge/content/frequency.md",
+      "knowledge/content/ideas-and-trends.md",
+      ".agents/skills/wiki-query/references/contract.md",
+      "knowledge/GLOSSARY.md",
+      ".agents/skills/wiki-query/references/reading-policy.md"
+    ],
+    "counts": {
+      "read": 10,
+      "search": 1,
+      "command": 1
+    },
+    "exit": 0
+  },
+  "J04-01": {
+    "logged": true,
+    "accessed": true,
+    "pages": [
+      "knowledge/index.md",
+      ".agents/skills/wiki-query/SKILL.md",
+      "knowledge/content/frequency.md",
+      "knowledge/analytics/experiments.md",
+      ".agents/skills/wiki-query/references/contract.md"
+    ],
+    "counts": {
+      "read": 5,
+      "search": 2
+    },
+    "exit": 0
+  },
+  "J05-01": {
+    "logged": true,
+    "accessed": true,
+    "pages": [
+      ".agents/skills/wiki-query/SKILL.md",
+      ".agents/skills/wiki-query/references/reading-policy.md",
+      ".agents/skills/wiki-query/references/contract.md",
+      "knowledge/GLOSSARY.md",
+      "knowledge/strategy/brand-communications.md"
+    ],
+    "counts": {
+      "read": 5,
+      "search": 1,
+      "command": 1
+    },
+    "exit": 0
+  },
+  "J06-01": {
+    "logged": true,
+    "accessed": true,
+    "pages": [
+      ".agents/skills/wiki-query/SKILL.md",
+      ".agents/skills/wiki-query/references/contract.md",
+      ".agents/skills/wiki-query/references/reading-policy.md",
+      "knowledge/GLOSSARY.md",
+      "knowledge/growth/sales-in-messages.md",
+      "knowledge/index.md",
+      "raw/2026-11-30-smm-bible-6786b39/docs/funnels/sales.md"
+    ],
+    "counts": {
+      "read": 7,
+      "search": 7,
+      "command": 1
+    },
+    "exit": 0
+  },
+  "J08-01": {
+    "logged": true,
+    "accessed": true,
+    "pages": [
+      "knowledge/index.md",
+      ".agents/skills/wiki-query/SKILL.md",
+      "knowledge/GLOSSARY.md",
+      "knowledge/strategy/brand-communications.md",
+      ".agents/skills/wiki-query/references/contract.md",
+      "raw/2026-11-30-smm-bible-6786b39/docs/strategy/communications.md"
+    ],
+    "counts": {
+      "read": 6,
+      "search": 2,
+      "command": 1,
+      "okf-scan": 1
+    },
+    "exit": 0
+  },
+  "J07-01": {
+    "logged": true,
+    "accessed": true,
+    "pages": [
+      ".agents/skills/wiki-query/SKILL.md",
+      ".agents/skills/wiki-query/references/contract.md",
+      "knowledge/operations/account-security.md",
+      "knowledge/index.md",
+      ".agents/skills/wiki-query/references/reading-policy.md",
+      "index.md",
+      "raw/2026-11-30-smm-bible-6786b39/docs/safety/accounts.md"
+    ],
+    "counts": {
+      "read": 7,
+      "search": 2,
+      "command": 1,
+      "okf-scan": 2
+    },
+    "exit": 0
+  },
+  "J11-01": {
+    "logged": true,
+    "accessed": true,
+    "pages": [
+      ".agents/skills/wiki-query/SKILL.md",
+      "knowledge/operations/account-security.md",
+      ".agents/skills/wiki-query/references/contract.md",
+      "raw/2026-11-30-smm-bible-6786b39/README.md",
+      "raw/2026-11-30-smm-bible-6786b39/docs/safety/accounts.md"
+    ],
+    "counts": {
+      "read": 5,
+      "search": 2,
+      "okf-scan": 2
+    },
+    "exit": 0
+  },
+  "J09-01": {
+    "logged": true,
+    "accessed": true,
+    "pages": [
+      ".agents/skills/wiki-query/SKILL.md",
+      "knowledge/index.md",
+      "knowledge/GLOSSARY.md",
+      "knowledge/growth/retention.md",
+      ".agents/skills/wiki-query/references/contract.md",
+      "knowledge/platforms/content-discovery.md"
+    ],
+    "counts": {
+      "read": 6,
+      "search": 1,
+      "okf-scan": 2
+    },
+    "exit": 0
+  },
+  "J12-01": {
+    "logged": true,
+    "accessed": true,
+    "pages": [
+      ".agents/skills/wiki-query/SKILL.md",
+      ".agents/skills/wiki-query/references/reading-policy.md",
+      ".agents/skills/wiki-query/references/contract.md",
+      "knowledge/operations/account-security.md",
+      "raw/2026-11-30-smm-bible-6786b39/docs/safety/accounts.md",
+      "index.md"
+    ],
+    "counts": {
+      "read": 6,
+      "search": 2,
+      "command": 2,
+      "okf-scan": 1
+    },
+    "exit": 0
+  },
+  "J13-01": {
+    "logged": true,
+    "accessed": true,
+    "pages": [
+      ".agents/skills/wiki-query/SKILL.md",
+      "knowledge/strategy/brand-communications.md",
+      ".agents/skills/wiki-query/references/contract.md"
+    ],
+    "counts": {
+      "read": 4,
+      "search": 4
+    },
+    "exit": 0
+  },
+  "J14-01": {
+    "logged": true,
+    "accessed": true,
+    "pages": [
+      ".agents/skills/wiki-query/SKILL.md",
+      ".agents/skills/wiki-query/references/contract.md",
+      ".agents/skills/wiki-query/references/reading-policy.md",
+      "knowledge/strategy/company-channels.md",
+      "knowledge/SCHEMA.md",
+      "index.md",
+      "knowledge/strategy/channel-selection.md",
+      "knowledge/strategy/feed-selection-modes.md",
+      ".agents/skills/wiki-query/references/writing.md"
+    ],
+    "counts": {
+      "read": 9,
+      "search": 2,
+      "command": 2,
+      "okf-scan": 1
+    },
+    "exit": 0
+  },
+  "J16-01": {
+    "logged": true,
+    "accessed": true,
+    "pages": [
+      ".agents/skills/wiki-query/SKILL.md",
+      "knowledge/index.md",
+      ".agents/skills/wiki-query/references/contract.md",
+      ".agents/skills/wiki-query/references/reading-policy.md",
+      "knowledge/operations/account-security.md",
+      "raw/2026-11-30-smm-bible-6786b39/docs/safety/accounts.md",
+      "index.md",
+      "bin/wiki/okf-scan"
+    ],
+    "counts": {
+      "read": 8,
+      "search": 4,
+      "okf-scan": 1
+    },
+    "exit": 0
+  },
+  "J23-01": {
+    "logged": true,
+    "accessed": true,
+    "pages": [
+      ".agents/skills/wiki-query/SKILL.md",
+      "knowledge/platforms",
+      ".agents/skills/wiki-query/references/contract.md",
+      "knowledge/platforms/vk-video.md",
+      ".agents/skills/wiki-query/references/reading-policy.md",
+      "knowledge/platforms/vk.md",
+      "index.md",
+      "raw/2026-11-30-smm-bible-6786b39/docs/research/vk-community-articles-read-2026-11-21.md"
+    ],
+    "counts": {
+      "read": 9,
+      "search": 7,
+      "command": 1,
+      "okf-scan": 1
+    },
+    "exit": 0
+  },
+  "J24-01": {
+    "logged": true,
+    "accessed": true,
+    "pages": [
+      ".agents/skills/wiki-query/SKILL.md",
+      ".agents/skills/wiki-query/references/reading-policy.md",
+      "knowledge/content/frequency.md",
+      ".agents/skills/wiki-query/references/contract.md",
+      "raw/2026-11-30-smm-bible-6786b39/docs/content/frequency.md",
+      "knowledge/index.md",
+      "knowledge/GLOSSARY.md",
+      "knowledge/analytics/experiments.md"
+    ],
+    "counts": {
+      "read": 8,
+      "search": 8,
+      "command": 1,
+      "okf-scan": 1
+    },
+    "exit": 0
+  },
+  "J26-01": {
+    "logged": true,
+    "accessed": true,
+    "pages": [
+      ".agents/skills/wiki-query/SKILL.md",
+      ".agents/skills/wiki-query/references/contract.md",
+      "knowledge/growth/launches.md",
+      "knowledge/content/frequency.md",
+      "knowledge/strategy/smm-economics.md",
+      "raw/2026-11-30-smm-bible-6786b39/docs/content/frequency.md",
+      "knowledge/GLOSSARY.md"
+    ],
+    "counts": {
+      "read": 7,
+      "search": 5,
+      "command": 1,
+      "okf-scan": 2
+    },
+    "exit": 0
+  },
+  "J27-01": {
+    "logged": true,
+    "accessed": true,
+    "pages": [
+      "knowledge/index.md",
+      ".agents/skills/wiki-query/SKILL.md",
+      ".agents/skills/wiki-query/references/contract.md",
+      "knowledge/growth/placement-selection.md",
+      "knowledge/platforms/telegram.md",
+      "knowledge/platforms/industry-media.md",
+      "knowledge/growth/paid-acquisition-planning.md",
+      "knowledge/growth/placement-evaluation.md"
+    ],
+    "counts": {
+      "read": 8,
+      "search": 11,
+      "command": 1,
+      "okf-scan": 1
+    },
+    "exit": 0
+  },
+  "J28-01": {
+    "logged": true,
+    "accessed": true,
+    "pages": [
+      ".agents/skills/wiki-query/SKILL.md",
+      "knowledge/index.md",
+      "knowledge/strategy/reading-routes.md",
+      ".agents/skills/wiki-query/references/contract.md"
+    ],
+    "counts": {
+      "read": 4,
+      "command": 2
+    },
+    "exit": 0
+  },
+  "J30-01": {
+    "logged": true,
+    "accessed": true,
+    "pages": [
+      ".agents/skills/wiki-query/SKILL.md",
+      "knowledge/content/frequency.md",
+      ".agents/skills/wiki-query/references/contract.md",
+      ".agents/skills/wiki-query/references/reading-policy.md",
+      "knowledge/analytics/metrics.md",
+      "knowledge/platforms/recommendation-algorithms.md",
+      "knowledge/index.md",
+      "knowledge/analytics/experiments.md",
+      ".agents/skills/wiki-query/references/writing.md",
+      "knowledge/GLOSSARY.md"
+    ],
+    "counts": {
+      "read": 10,
+      "search": 2
+    },
+    "exit": 0
+  },
+  "J29-01": {
+    "logged": true,
+    "accessed": true,
+    "pages": [
+      ".agents/skills/wiki-query/SKILL.md",
+      ".agents/skills/wiki-query/references/contract.md",
+      ".agents/skills/wiki-query/references/glossary.md",
+      "knowledge/log.md",
+      "knowledge/SCHEMA.md"
+    ],
+    "counts": {
+      "read": 5,
+      "command": 3,
+      "search": 1,
+      "okf-scan": 1
+    },
+    "exit": 0
+  },
+  "J31-01": {
+    "logged": true,
+    "accessed": true,
+    "pages": [
+      ".agents/skills/wiki-query/SKILL.md",
+      ".agents/skills/wiki-query/references/contract.md"
+    ],
+    "counts": {
+      "read": 2,
+      "command": 6,
+      "okf-scan": 2
+    },
+    "exit": 0
+  },
+  "J32-02": {
+    "logged": true,
+    "accessed": true,
+    "pages": [
+      ".agents/skills/wiki-query/SKILL.md",
+      ".agents/skills/wiki-query/references/reading-policy.md",
+      ".agents/skills/wiki-query/references/contract.md"
+    ],
+    "counts": {
+      "read": 3,
+      "search": 1,
+      "command": 5
+    },
+    "exit": 0
+  },
+  "J32-01": {
+    "logged": true,
+    "accessed": true,
+    "pages": [
+      ".agents/skills/wiki-query/SKILL.md",
+      "knowledge/index.md",
+      "knowledge/SCHEMA.md",
+      ".agents/skills/wiki-query/references/contract.md",
+      ".agents/skills/wiki-query/references/reading-policy.md",
+      "knowledge/GLOSSARY.md",
+      "knowledge/content/frequency.md",
+      "knowledge/platforms/vk.md",
+      "index.md",
+      "raw/2026-11-30-smm-bible-6786b39/docs/content/frequency.md",
+      "knowledge/platforms/index.md"
+    ],
+    "counts": {
+      "read": 12,
+      "search": 4,
+      "command": 1,
+      "okf-scan": 2
+    },
+    "exit": 0
+  },
+  "J10-01": {
+    "logged": true,
+    "accessed": true,
+    "pages": [
+      ".agents/skills/wiki-query/SKILL.md",
+      "knowledge/GLOSSARY.md",
+      ".agents/skills/wiki-query/references/contract.md",
+      "knowledge/content/podcast-distribution-and-analytics.md"
+    ],
+    "counts": {
+      "search": 3,
+      "read": 4,
+      "command": 1,
+      "okf-scan": 2
+    },
+    "exit": 0
+  },
+  "J15-01": {
+    "logged": true,
+    "accessed": true,
+    "pages": [
+      ".agents/skills/wiki-query/SKILL.md",
+      ".agents/skills/wiki-query/references/contract.md",
+      "knowledge/operations/account-security.md",
+      "raw/2026-11-30-smm-bible-6786b39/README.md",
+      ".",
+      "raw/2026-11-30-smm-bible-6786b39/docs/safety/accounts.md"
+    ],
+    "counts": {
+      "read": 6,
+      "search": 6,
+      "command": 1,
+      "okf-scan": 1
+    },
+    "exit": 0
+  },
+  "J17-01": {
+    "logged": true,
+    "accessed": true,
+    "pages": [
+      ".agents/skills/wiki-query/SKILL.md",
+      "knowledge/content/frequency.md",
+      ".agents/skills/wiki-query/references/reading-policy.md",
+      ".agents/skills/wiki-query/references/contract.md",
+      "index.md",
+      "raw/2026-11-30-smm-bible-6786b39/docs/content/frequency.md"
+    ],
+    "counts": {
+      "read": 6,
+      "search": 2,
+      "command": 1,
+      "okf-scan": 1
+    },
+    "exit": 0
+  },
+  "J18-01": {
+    "logged": true,
+    "accessed": true,
+    "pages": [
+      ".agents/skills/wiki-query/SKILL.md",
+      ".agents/skills/wiki-query/references/contract.md",
+      ".agents/skills/wiki-query/references/reading-policy.md",
+      "knowledge/content/frequency.md",
+      "knowledge/content/index.md",
+      "knowledge/GLOSSARY.md",
+      "knowledge/index.md",
+      "knowledge/content/content-plan-and-production.md"
+    ],
+    "counts": {
+      "read": 8,
+      "search": 2,
+      "command": 2,
+      "okf-scan": 1
+    },
+    "exit": 0
+  },
+  "J19-01": {
+    "logged": true,
+    "accessed": true,
+    "pages": [
+      ".agents/skills/wiki-query/SKILL.md",
+      ".agents/skills/wiki-query/references/reading-policy.md",
+      ".agents/skills/wiki-query/references/contract.md",
+      "knowledge/content/content-plan-and-production.md",
+      "raw/2026-11-30-smm-bible-6786b39/docs/content/production.md",
+      "index.md"
+    ],
+    "counts": {
+      "read": 6,
+      "search": 7,
+      "command": 1,
+      "okf-scan": 1
+    },
+    "exit": 0
+  },
+  "J20-01": {
+    "logged": true,
+    "accessed": true,
+    "pages": [
+      "knowledge/index.md",
+      ".agents/skills/wiki-query/SKILL.md",
+      "knowledge/content/content-plan-and-production.md",
+      "knowledge/content/frequency.md",
+      ".agents/skills/wiki-query/references/contract.md",
+      "knowledge/operations/account-security.md",
+      "index.md",
+      "bin/wiki/okf-source/skills/okf-consume/scripts/scan.py"
+    ],
+    "counts": {
+      "read": 8,
+      "search": 2,
+      "okf-scan": 2,
+      "command": 6
+    },
+    "exit": 0
+  },
+  "J21-01": {
+    "logged": true,
+    "accessed": true,
+    "pages": [
+      ".agents/skills/wiki-query/SKILL.md",
+      ".agents/skills/wiki-query/references/contract.md",
+      "knowledge/content/frequency.md",
+      "index.md"
+    ],
+    "counts": {
+      "read": 4,
+      "search": 1,
+      "command": 1,
+      "okf-scan": 1
+    },
+    "exit": 0
+  },
+  "J22-01": {
+    "logged": true,
+    "accessed": true,
+    "pages": [
+      ".agents/skills/wiki-query/SKILL.md",
+      ".agents/skills/wiki-query/references/reading-policy.md",
+      ".agents/skills/wiki-query/references/contract.md",
+      "knowledge/content/content-plan-and-production.md",
+      "knowledge/content/frequency.md",
+      "index.md",
+      "knowledge/GLOSSARY.md",
+      "raw/2026-11-30-smm-bible-6786b39/docs/content/frequency.md",
+      "raw/2026-11-30-smm-bible-6786b39/README.md",
+      "raw/2026-11-30-smm-bible-6786b39/docs/content/production.md",
+      "raw/2026-11-30-smm-bible-6786b39/docs/templates/content-plan.md"
+    ],
+    "counts": {
+      "read": 14,
+      "search": 2,
+      "command": 5,
+      "okf-scan": 2
+    },
+    "exit": 0
+  },
+  "J25-01": {
+    "logged": true,
+    "accessed": true,
+    "pages": [
+      ".agents/skills/wiki-query/SKILL.md",
+      "knowledge/content/content-plan-and-production.md",
+      ".agents/skills/wiki-query/references/contract.md",
+      ".agents/skills/wiki-query/references/reading-policy.md",
+      "index.md"
+    ],
+    "counts": {
+      "read": 5,
+      "search": 5,
+      "okf-scan": 2,
+      "command": 1
+    },
+    "exit": 0
+  }
+}
