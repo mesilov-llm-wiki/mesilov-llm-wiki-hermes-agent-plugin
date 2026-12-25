@@ -1,5 +1,5 @@
 name: mesilov-llm-wiki
-version: 0.1.0-alpha.1
+version: 0.1.0-alpha.2
 description: "Знакомит агента с локальной llm-wiki: путь, правила чтения, оглавление. Только чтение."
 author: mesilov
 kind: exclusive
