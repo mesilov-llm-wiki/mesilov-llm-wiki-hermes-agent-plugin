@@ -22,7 +22,8 @@
 ### Requirement: Записи об изменениях
 
 Плагин SHALL записывать запись вида `change` на каждый вызов
-`wiki_begin_change` и `wiki_end_change`. Сводка по беседам SHALL
+`wiki_begin_change`, `wiki_commit_change` и `wiki_finish_change`. Имени, email
+и ID отправителя в журнале MUST NOT быть. Сводка по беседам SHALL
 показывать число открытых изменений.
 
 #### Scenario: Открытие изменения
