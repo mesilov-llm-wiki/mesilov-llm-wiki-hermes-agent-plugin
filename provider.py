@@ -1,11 +1,11 @@
-"""Read-only memory provider: tells the model about the wiki and logs how it is used."""
+"""Memory provider: tells the model about the wikis, writes facts for known employees, logs the use."""
 
 from __future__ import annotations
 
 from typing import Any
 
 from . import config as settings
-from . import prompt
+from . import prompt, sender, tools
 from .usage import UsageLog
 
 try:
@@ -31,7 +31,7 @@ def _cached_settings(home: str) -> dict:
 
 
 class WikiProvider(MemoryProvider):
-    """Never writes to the wiki, runs git or uses the network. Search and reading are the model's."""
+    """Search and reading are the model's. Writing goes through three tools and only with `senders` set."""
 
     def __init__(self) -> None:
         self._home: str | None = None
@@ -55,18 +55,37 @@ class WikiProvider(MemoryProvider):
         self._home = str(kwargs.get("hermes_home") or settings.hermes_home())
         self._config = settings.load(self._home)
         self._session = session_id or ""
+        self.start_background()
+
+    def start_background(self) -> None:
+        """Also called at load: requests left by an earlier process must not wait for a new session."""
+        try:
+            home = str(self._home or settings.hermes_home())
+            if self._writable():
+                tools.start_background(home, lambda: settings.load(home))
+        except Exception:
+            pass
+
+    def _writable(self) -> bool:
+        config = self._settings()
+        return bool(config.get("senders")) and any(w.write for w in settings.usable(config))
 
     def system_prompt_block(self) -> str:
         config = self._settings()
         if settings.problem(config):
             return ""
-        return prompt.build(settings.wiki_root(config), config["index_max_chars"])
+        shown = settings.visible(settings.usable(config), sender.current().chat)
+        return prompt.build(shown, config["index_max_chars"], self._writable())
 
     def prefetch(self, query: str, *, session_id: str = "") -> str:
         return ""
 
     def get_tool_schemas(self) -> list[dict[str, Any]]:
-        return []
+        return tools.SCHEMAS if self._writable() else []
+
+    def handle_tool_call(self, tool_name: str, args: dict[str, Any], **kwargs) -> str:
+        home = str(self._home or kwargs.get("hermes_home") or settings.hermes_home())
+        return tools.call(tool_name, args, home, settings.load(home), self._session)
 
     def on_session_switch(self, new_session_id: str, *, parent_session_id: str = "", reset: bool = False,
                           rewound: bool = False, **kwargs) -> None:
@@ -91,13 +110,12 @@ class WikiProvider(MemoryProvider):
         settings.save(values, hermes_home)
 
     def backup_paths(self) -> list[str]:
-        root = settings.wiki_root(self._settings())
-        return [str(root)] if root else []
+        return [str(w.root) for w in settings.wikis(self._settings())]
 
     # -- usage log (hooks are registered in register()) --
 
-    def _log(self) -> tuple[UsageLog, Any] | None:
-        """(log, wiki root), or None when the log is off or the wiki is not usable.
+    def _log(self) -> tuple[UsageLog, list[tuple[str, Any]]] | None:
+        """(log, [(wiki name, root)]), or None when the log is off or no wiki is usable.
 
         Does not rely on initialize(): Hermes keeps the hooks of the most recently loaded
         instance only, and that instance may be one it never initialized.
@@ -106,7 +124,8 @@ class WikiProvider(MemoryProvider):
         config = _cached_settings(home)
         if not config.get("usage_log") or settings.problem(config):
             return None
-        return UsageLog(home), settings.wiki_root(config)
+        named = bool(config.get("wikis"))
+        return UsageLog(home), [(w.name if named else "", w.root) for w in settings.usable(config)]
 
     def on_pre_llm_call(self, **kwargs) -> None:
         try:
@@ -120,6 +139,8 @@ class WikiProvider(MemoryProvider):
         try:
             found = self._log()
             if found:
-                found[0].access(found[1], **kwargs)
+                for name, root in found[1]:
+                    if found[0].access(root, wiki=name, **kwargs):
+                        break
         except Exception:
             pass

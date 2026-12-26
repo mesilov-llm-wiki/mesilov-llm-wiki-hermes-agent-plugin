@@ -92,19 +92,23 @@ class UsageLog:
                     "turn": turn_id or "", "platform": platform or ""})
 
     def access(self, root, *, tool_name="", args=None, status="", session_id="", turn_id="",
-               conversation_id="", **_) -> None:
+               conversation_id="", wiki="", **_) -> bool:
+        """True when the call touched this wiki."""
         try:
             found = classify(tool_name, args, root)
         except Exception:
-            return
+            return False
         if found is None:
-            return
+            return False
         record = {"type": "access", "session": session_id or "", "conversation": conversation_id or "",
                   "turn": turn_id or "", "tool": tool_name, "kind": found[0],
                   "result": "ok" if status in ("ok", "", None) else "error"}
         if found[1] is not None:
             record["path"] = found[1]
+        if wiki:
+            record["wiki"] = wiki
         self.write(record)
+        return True
 
     def switch(self, old: str, new: str) -> None:
         if old and new and old != new:
