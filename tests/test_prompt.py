@@ -37,7 +37,7 @@ def test_block_forbids_edits_and_says_saving_is_unavailable(configured, wiki):
     # Scenario: Модель хочет записать знание
     text = block(configured)
     assert f"Файлы внутри `{wiki}` изменять нельзя" in text
-    assert "в этой версии недоступно" in text and "скажи ему об этом" in text
+    assert "здесь недоступно" in text and "скажи ему об этом" in text
 
 
 def test_policy_is_quoted_verbatim(configured, wiki):
