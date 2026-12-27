@@ -1,6 +1,6 @@
 # Proposal
 
-Issue: mesilov-llm-wiki/mesilov-llm-wiki-hermes-agent-plugin#6
+Issue: mesilov-llm-wiki/mesilov-llm-wiki-hermes-agent-plugin#6, mesilov-llm-wiki/mesilov-llm-wiki-hermes-agent-plugin#10
 
 ## Why
 

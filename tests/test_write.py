@@ -359,3 +359,8 @@ def test_remote_address(url, path):
 def test_scan_ignores_ordinary_text():
     diff = "diff --git a/k.md b/k.md\n+++ b/k.md\n@@ -0,0 +1,3 @@\n+token: см. настройки\n+пароль хранит администратор\n+password=Qwerty12345\n"
     assert secrets_scan.scan(diff) == ["k.md:3: пароль"]
+
+
+def test_steps_leave_the_checks_to_the_plugin(stand):
+    text = stand.begin()["steps"]
+    assert "raw-lint, okf-lint, lint" in text and "сам не запускай" in text and "не перепроверяй" in text
