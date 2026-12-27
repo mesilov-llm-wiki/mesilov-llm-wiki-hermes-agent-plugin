@@ -4,8 +4,9 @@ from __future__ import annotations
 
 import json
 import threading
+import time
 
-from . import changes, sender
+from . import changes, sender, trace
 
 SCHEMAS = [
     {"name": "wiki_begin_change",
@@ -42,6 +43,14 @@ def steps(path: str) -> str:
 
 
 def call(name: str, args: dict, home: str, config: dict, session: str) -> str:
+    with trace.collect() as steps:
+        result = _answer(name, args, home, config, session)
+    if config.get("trace_log"):
+        trace.plugin_steps(home, session, steps)
+    return result
+
+
+def _answer(name: str, args: dict, home: str, config: dict, session: str) -> str:
     try:
         return json.dumps(_call(name, args if isinstance(args, dict) else {}, home, config, session),
                           ensure_ascii=False)
@@ -91,7 +100,11 @@ def start_background(home: str, load) -> None:
     def loop() -> None:
         while not stop.wait(TICK_SECONDS):
             try:
-                changes.Changes(home, load()).tick()
+                config, start = load(), time.time_ns()
+                with trace.collect() as steps:
+                    tried = changes.Changes(home, config).tick()
+                if tried and config.get("trace_log"):
+                    trace.background(home, start, steps)
             except Exception:
                 pass
 

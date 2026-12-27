@@ -16,7 +16,7 @@ from contextlib import contextmanager
 from pathlib import Path
 
 from . import config as settings
-from . import forge, secrets_scan
+from . import forge, secrets_scan, trace
 
 try:
     import fcntl
@@ -53,6 +53,12 @@ class Changes:
         return {**env, **(extra or {})}
 
     def _execute(self, args, extra=None, cwd=None, timeout=120):
+        with trace.step(trace.command_name(args)) as step:
+            result = self._start(args, extra, cwd, timeout)
+            step["failed"] = result[0] != 0
+            return result
+
+    def _start(self, args, extra, cwd, timeout):
         env = self._env(extra)
         try:
             done = subprocess.run(args, cwd=cwd, env=env, stdin=subprocess.DEVNULL, capture_output=True,
@@ -80,7 +86,8 @@ class Changes:
         lock = os.open(self.dir / "changes.lock", os.O_CREAT | os.O_RDWR, 0o600)
         try:
             if fcntl:
-                fcntl.flock(lock, fcntl.LOCK_EX)
+                with trace.step("wiki.lock"):
+                    fcntl.flock(lock, fcntl.LOCK_EX)
             path = self.dir / "changes.json"
             records = json.loads(path.read_text(encoding="utf-8")) if path.exists() else []
             try:
@@ -261,9 +268,10 @@ class Changes:
         raw = self._git(path, "diff", "--cached", "--no-renames", "--raw", "-z", against[-1]).split("\0")
         if any(meta.split()[1] in ("120000", "160000") for meta in raw if meta.startswith(":")):
             raise Refused("ссылки на файлы и вложенные репозитории добавлять нельзя")
-        found = secrets_scan.scan(self._git(path, "diff", "--cached", "--no-renames", "--no-ext-diff", "--no-textconv",
-                                            "--no-color", "--src-prefix=a/", "--dst-prefix=b/", "--unified=0",
-                                            against[-1]))
+        added = self._git(path, "diff", "--cached", "--no-renames", "--no-ext-diff", "--no-textconv", "--no-color",
+                          "--src-prefix=a/", "--dst-prefix=b/", "--unified=0", against[-1])
+        with trace.step("wiki.check.secrets"):
+            found = secrets_scan.scan(added)
         if found:
             raise Refused("похоже на секрет, уберите его: " + "; ".join(found[:10]))
         python = str(self.config.get("checks_python") or "").strip() or sys.executable
@@ -377,10 +385,13 @@ class Changes:
             else:
                 record["problem"] = found["problem"]
 
-    def tick(self) -> None:
-        """One background pass: silence timeout, requests waiting for an earlier one, merged requests."""
+    def tick(self) -> bool:
+        """One background pass: silence timeout, requests waiting for an earlier one, merged requests.
+
+        True when it tried to finish a change."""
+        tried = False
         if not (self.dir / "changes.json").exists():
-            return
+            return tried
         silence = max(1, float(self.config.get("finish_after_minutes") or 30)) * 60
         with self._state() as records:
             self._refresh(records)
@@ -390,10 +401,12 @@ class Changes:
                 freed = record["state"] == "ready" and (record["wiki"], record["after"]) not in branches
                 if not idle and not freed or (idle and not record["titles"]):
                     continue
+                tried = True
                 try:
                     self._finish(records, record)
                 except Refused as reason:
                     record.update(state="open", problem=str(reason), touched=self.now())
+        return tried
 
 
 def _short(text: str) -> str:

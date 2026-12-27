@@ -5,7 +5,7 @@ from __future__ import annotations
 from typing import Any
 
 from . import config as settings
-from . import prompt, sender, tools
+from . import changes, prompt, sender, tools, trace
 from .usage import UsageLog
 
 try:
@@ -96,6 +96,8 @@ class WikiProvider(MemoryProvider):
                 found[0].switch(parent_session_id or old, self._session)
         except Exception:
             pass
+        if not reset:
+            self._trace(lambda home, config: trace.switch(home, parent_session_id or old, self._session))
 
     def get_config_schema(self) -> list[dict[str, Any]]:
         return [
@@ -134,6 +136,8 @@ class WikiProvider(MemoryProvider):
                 found[0].turn(**kwargs)
         except Exception:
             pass
+        self._trace(lambda home, config: trace.begin_turn(home, kwargs.get("session_id") or "",
+                                                          kwargs.get("turn_id") or ""))
 
     def on_post_tool_call(self, **kwargs) -> None:
         try:
@@ -144,3 +148,24 @@ class WikiProvider(MemoryProvider):
                         break
         except Exception:
             pass
+        self._trace(lambda home, config: trace.tool_call(
+            home, [w.root for w in settings.usable(config)] + [settings.hermes_home(home) / changes.DIR / "worktrees"],
+            **kwargs))
+
+    # -- profiling, off unless `trace_log` is set --
+
+    def _trace(self, write) -> None:
+        try:
+            home = self._home or str(settings.hermes_home())
+            config = _cached_settings(home)
+            if config.get("trace_log"):
+                write(home, config)
+        except Exception:
+            pass
+
+    def on_post_api_request(self, **kwargs) -> None:
+        self._trace(lambda home, config: trace.model_call(home, **kwargs))
+
+    def on_turn_end(self, **kwargs) -> None:
+        self._trace(lambda home, config: trace.end_turn(home, kwargs.get("session_id") or "",
+                                                        kwargs.get("turn_id") or ""))

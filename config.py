@@ -9,7 +9,7 @@ from dataclasses import dataclass
 from pathlib import Path
 
 FILE = "mesilov-llm-wiki.json"
-DEFAULTS = {"wiki_root": "", "index_max_chars": 8000, "usage_log": True,
+DEFAULTS = {"wiki_root": "", "index_max_chars": 8000, "usage_log": True, "trace_log": False,
             "wikis": {}, "senders": {}, "finish_after_minutes": 30, "checks_python": "", "git_home": ""}
 SLUG = re.compile(r"[a-z0-9][a-z0-9-]{0,31}")
 EMAIL = re.compile(r"[^\s@<>\"]+@[^\s@<>\"]+")

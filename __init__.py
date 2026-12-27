@@ -13,3 +13,5 @@ def register(ctx) -> None:
     if hasattr(ctx, "register_hook"):
         ctx.register_hook("pre_llm_call", provider.on_pre_llm_call)
         ctx.register_hook("post_tool_call", provider.on_post_tool_call)
+        ctx.register_hook("post_api_request", provider.on_post_api_request)
+        ctx.register_hook("on_session_end", provider.on_turn_end)  # fires once per turn
