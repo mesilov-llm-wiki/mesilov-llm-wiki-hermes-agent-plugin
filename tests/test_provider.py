@@ -33,7 +33,7 @@ def test_register_gives_named_provider_and_hooks():
     ctx = Ctx()
     register(ctx)
     assert ctx.provider.name == "mesilov-llm-wiki"
-    assert set(ctx.hooks) == {"pre_llm_call", "post_tool_call"}
+    assert set(ctx.hooks) == {"pre_llm_call", "post_tool_call", "post_api_request", "on_session_end"}
     assert ctx.provider.get_tool_schemas() == []
 
 

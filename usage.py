@@ -60,6 +60,28 @@ def classify(tool: str, args: object, root: str | os.PathLike, cwd: str | os.Pat
     return None
 
 
+def append(path: Path, record: dict, max_bytes: int = MAX_BYTES) -> None:
+    """Adds one JSON line under a lock; the full file is kept once as `.1`. Never raises."""
+    try:
+        path.parent.mkdir(parents=True, exist_ok=True)
+        line = (json.dumps(record, ensure_ascii=False) + "\n").encode("utf-8")
+        lock = os.open(path.with_suffix(".lock"), os.O_CREAT | os.O_RDWR, 0o600)
+        try:
+            if fcntl:
+                fcntl.flock(lock, fcntl.LOCK_EX)
+            if path.exists() and path.stat().st_size > max_bytes:
+                os.replace(path, path.with_name(path.name + ".1"))
+            out = os.open(path, os.O_CREAT | os.O_WRONLY | os.O_APPEND, 0o600)
+            try:
+                os.write(out, line)
+            finally:
+                os.close(out)
+        finally:
+            os.close(lock)
+    except Exception:
+        pass
+
+
 class UsageLog:
     """Appends whole lines; a failure to write never reaches the caller."""
 
@@ -68,24 +90,7 @@ class UsageLog:
         self.max_bytes = max_bytes
 
     def write(self, record: dict) -> None:
-        try:
-            self.path.parent.mkdir(parents=True, exist_ok=True)
-            line = (json.dumps({"ts": _now(), **record}, ensure_ascii=False) + "\n").encode("utf-8")
-            lock = os.open(self.path.with_suffix(".lock"), os.O_CREAT | os.O_RDWR, 0o600)
-            try:
-                if fcntl:
-                    fcntl.flock(lock, fcntl.LOCK_EX)
-                if self.path.exists() and self.path.stat().st_size > self.max_bytes:
-                    os.replace(self.path, self.path.with_name(FILE + ".1"))
-                out = os.open(self.path, os.O_CREAT | os.O_WRONLY | os.O_APPEND, 0o600)
-                try:
-                    os.write(out, line)
-                finally:
-                    os.close(out)
-            finally:
-                os.close(lock)
-        except Exception:
-            pass
+        append(self.path, {"ts": _now(), **record}, self.max_bytes)
 
     def turn(self, *, session_id="", turn_id="", platform="", conversation_id="", **_) -> None:
         self.write({"type": "turn", "session": session_id or "", "conversation": conversation_id or "",
@@ -121,8 +126,11 @@ def _now() -> str:
 
 def read(home: str | os.PathLike) -> list[dict] | None:
     """Records oldest first, None when there is no log. Broken lines are skipped."""
-    path = log_path(home)
-    files = [p for p in (path.with_name(FILE + ".1"), path) if p.exists()]
+    return read_lines(log_path(home))
+
+
+def read_lines(path: Path) -> list[dict] | None:
+    files = [p for p in (path.with_name(path.name + ".1"), path) if p.exists()]
     if not files:
         return None
     records = []
