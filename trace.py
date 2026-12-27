@@ -202,8 +202,9 @@ def _write(home, trace_id: str, name: str, start: int, end: int, spans: list[dic
     for number, span in enumerate(spans):
         parent = root
         if span.get("inner"):  # the clock of duration_ms is coarser than ours: allow 50 ms
-            parent = next((i for c, i in calls if c["start"] - 5e7 <= span["start"] and span["end"] <= c["end"] + 5e7),
-                          root)
+            near = [(min(c["end"], span["end"]) - max(c["start"], span["start"]), i) for c, i in calls
+                    if c["start"] - 5e7 <= span["start"] and span["end"] <= c["end"] + 5e7]
+            parent = max(near)[1] if near else root  # two quick calls may both be near: the larger overlap wins
         out.append(_span(trace_id, _id(16, trace_id, number), parent, span["name"], span["start"], span["end"],
                          span["attributes"], span.get("failed", False)))
     line = {"resourceSpans": [{"resource": {"attributes": _attributes({"service.name": SCOPE})},

@@ -107,6 +107,16 @@ def test_overlapping_spans_are_counted_once(home):
                                                 "остаток": 3.0}
 
 
+def test_step_belongs_to_the_call_it_ran_in(home):
+    ms = 1_000_000
+    calls = [{"name": "wiki.tool", "start": a * ms, "end": b * ms, "attributes": {"wiki.tool": name}}
+             for name, a, b in (("wiki_begin_change", 1000, 1010), ("wiki_commit_change", 1012, 1030))]
+    inner = {"name": "wiki.check.lint", "start": 1015 * ms, "end": 1020 * ms, "attributes": {}, "inner": True}
+    trace._write(home, "0" * 32, "wiki.turn", 990 * ms, 1040 * ms, [*calls, inner], 10**6)
+    (_, _, commit, check), = spans(home)
+    assert check["parentSpanId"] == commit["spanId"]
+
+
 def test_turn_without_wiki_is_not_written(stand, hooks):
     hooks.on_pre_llm_call(session_id="s", turn_id="t")
     hooks.on_post_tool_call(session_id="s", turn_id="t", tool_name="terminal", args={"command": "date"}, status="ok")
